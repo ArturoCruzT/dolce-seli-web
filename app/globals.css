@@ -1,26 +1,706 @@
-@import "tailwindcss";
+/* =========================================================
+   DOLCE SELI — Design System (reutilizable en todo el proyecto)
+   Mobile-first, accesible, rápido.
+========================================================= */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+  /* Brand */
+  --ds-bg: #FFF7FB;          /* crema rosita */
+  --ds-surface: #FFFFFF;     /* tarjetas */
+  --ds-text: #1E1B1E;        /* casi negro */
+  --ds-muted: #6B5E67;       /* texto secundario */
+  --ds-border: #F0D6E2;      /* borde suave */
+
+  --ds-primary: #E11D48;     /* fresa */
+  --ds-primary-2: #FB7185;   /* fresa suave */
+  --ds-accent: #F59E0B;      /* miel/detalle cálido */
+
+  --ds-shadow: 0 10px 30px rgba(225, 29, 72, 0.10);
+  --ds-shadow-soft: 0 8px 22px rgba(30, 27, 30, 0.06);
+
+  --ds-radius: 16px;
+  --ds-radius-sm: 12px;
+
+  --ds-max: 980px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base */
+.ds-page{
+  min-height: 100dvh;
+  background: radial-gradient(900px 400px at 30% 0%, rgba(251, 113, 133, 0.22), transparent 60%),
+              radial-gradient(800px 360px at 90% 20%, rgba(245, 158, 11, 0.16), transparent 60%),
+              var(--ds-bg);
+  color: var(--ds-text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Layout */
+.ds-container{
+  width: 100%;
+  max-width: var(--ds-max);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (min-width: 640px){
+  .ds-container{ padding: 24px; }
+}
+
+/* Header */
+.ds-hero{
+  padding: 8px 4px 14px;
+}
+
+
+.ds-title{
+  font-size: clamp(22px, 5.2vw, 34px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.ds-title .ds-brand{
+  background: linear-gradient(90deg, var(--ds-primary), var(--ds-primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-subtitle{
+  color: var(--ds-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Grid cards */
+.ds-grid{
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 700px){
+  .ds-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+
+@media (min-width: 980px){
+  .ds-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ds-card::after{
+  content: "🍓";
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  opacity: 0.08;
+  font-size: 32px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Card */
+.ds-card{
+  cursor: pointer;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 14px;
+  box-shadow: var(--ds-shadow-soft);
+  display: grid;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-card::before{
+  content: "";
+  position: absolute;
+  inset: -60px -60px auto auto;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle at 30% 30%, rgba(225, 29, 72, 0.22), transparent 60%);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.ds-cardTitle{
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ds-cardDesc{
+  color: var(--ds-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.ds-priceRow{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.ds-price{
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--ds-text);
+}
+
+
+.ds-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 29, 72, 0.22);
+  background: rgba(225, 29, 72, 0.08);
+  color: var(--ds-primary);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* Buttons / Links */
+.ds-actions{
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+
+
+.ds-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+
+  font-weight: 900;
+  text-decoration: none;
+
+  box-sizing: border-box; /* 🔑 CLAVE */
+}
+
+
+.ds-btn:active{ transform: scale(0.99); }
+
+.ds-btnPrimary{
+  background: linear-gradient(90deg, var(--ds-primary), var(--ds-primary-2));
+  color: white;
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-btnPrimary:hover{
+  box-shadow: 0 12px 34px rgba(225, 29, 72, 0.16);
+}
+
+.ds-btnGhost{
+  background: transparent;
+  border: none;
+  color: var(--ds-muted);
+  font-weight: 700;
+  padding: 8px;
+}
+
+
+.ds-btnGhost:hover{
+  background: rgba(225, 29, 72, 0.06);
+  border-color: rgba(225, 29, 72, 0.22);
+}
+
+/* Focus accesible */
+.ds-btn:focus-visible,
+.ds-card:focus-within{
+  outline: 3px solid rgba(225, 29, 72, 0.25);
+  outline-offset: 2px;
+}
+
+/* Helpers reutilizables */
+.ds-spacer-8{ height: 8px; }
+.ds-spacer-16{ height: 16px; }
+.ds-muted{ color: var(--ds-muted); }
+.ds-center{ text-align: center; }
+
+
+/* =========================================================
+   DOLCE SELI — Pedido (reutilizable)
+========================================================= */
+
+/* Panel principal (card grande) */
+.ds-panel{
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow-soft);
+  padding: 14px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px){
+  .ds-panel{ padding: 18px; }
+}
+
+/* Título pantalla */
+.ds-pageTitle{
+  font-size: clamp(18px, 4.8vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Secciones dentro del panel */
+.ds-section{
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Campo (label + input/select) */
+.ds-field{
+  display: grid;
+  gap: 6px;
+}
+
+.ds-label{
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ds-text);
+}
+
+.ds-help{
+  font-size: 12px;
+  color: var(--ds-muted);
+  line-height: 1.35;
+}
+
+.ds-input,
+.ds-select{
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ds-border);
+  background: #fff;
+  color: var(--ds-text);
+  font-weight: 700;
+  outline: none;
+}
+
+.ds-input:focus,
+.ds-select:focus{
+  border-color: rgba(225, 29, 72, 0.35);
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
+}
+
+.ds-inline{
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 520px){
+  .ds-inline{
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lista de paquetes cuando no hay seleccionado */
+.ds-packageList{
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ds-packageItem{
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Resumen del paquete seleccionado */
+.ds-packageHeader{
+  display: grid;
+  gap: 6px;
+}
+
+.ds-packageName{
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.ds-packageDesc{
+  color: var(--ds-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.ds-packageMeta{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* Vasos */
+.ds-cups{
+  display: grid;
+  gap: 12px;
+}
+
+.ds-cupCard{
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  background: rgba(255,255,255,0.85);
+  border-radius: var(--ds-radius-sm);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.ds-cupTitleRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ds-cupTitle{
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.ds-cupProgress{
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ds-primary);
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid rgba(225, 29, 72, 0.16);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+/* Opciones tipo checkbox */
+.ds-options{
+  display: grid;
+  gap: 8px;
+}
+
+.ds-check{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--ds-border);
+  background: #fff;
+}
+
+.ds-check input{
+  width: 18px;
+  height: 18px;
+}
+
+.ds-checkText{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.ds-badgePremium{
+  font-size: 12px;
+  font-weight: 900;
+  color: #7C2D12;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.30);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+/* Estados: disabled */
+.ds-checkDisabled{
+  opacity: 0.55;
+}
+
+/* Footer / total */
+.ds-totalBar{
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(225, 29, 72, 0.22);
+}
+
+.ds-totalRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ds-totalLabel{
+  color: var(--ds-muted);
+  font-weight: 800;
+}
+
+.ds-totalValue{
+  font-size: 18px;
+  font-weight: 1000;
+  background: linear-gradient(90deg, var(--ds-primary), var(--ds-primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botones del formulario */
+.ds-actionsRow{
+  display: grid;
+  gap: 10px;
+}
+
+.ds-linkBack{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 900;
+  border: 1px solid var(--ds-border);
+  background: rgba(30, 27, 30, 0.02);
+  color: var(--ds-text);
+}
+
+@media (min-width: 520px){
+  .ds-actionsRow{
+    grid-template-columns: 1fr 1fr;
+  }
+  .ds-linkBack{ width: auto; }
+}
+
+/* Cantidad — Stepper mobile */
+.ds-stepper{
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ds-stepperBtn{
+  height: 46px;
+  width: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--ds-border);
+  background: #fff;
+  font-weight: 1000;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(30, 27, 30, 0.06);
+  transition: transform .06s ease, background-color .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-stepperBtn:active{ transform: scale(0.98); }
+
+.ds-stepperBtn:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ds-stepperValue{
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(225, 29, 72, 0.22);
+  background: rgba(225, 29, 72, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 1000;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.ds-stepperHint{
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+
+
+/* =========================================================
+   DOLCE SELI — Resumen (checkout)
+========================================================= */
+
+.ds-summaryHeader{
+  display: grid;
+  gap: 6px;
+}
+
+.ds-summaryTitle{
+  font-size: clamp(18px, 4.8vw, 24px);
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.ds-summaryCard{
+  margin-top: 12px;
+}
+
+.ds-kv{
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ds-kvRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ds-kvKey{
+  color: var(--ds-muted);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ds-kvVal{
+  font-weight: 900;
+  font-size: 14px;
+  text-align: right;
+}
+
+.ds-divider{
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(225, 29, 72, 0.22);
+}
+
+.ds-cupList{
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.ds-cupItem{
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  border-radius: var(--ds-radius-sm);
+  background: rgba(255,255,255,0.88);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ds-cupItemTop{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ds-cupItemTitle{
+  font-weight: 1000;
+  font-size: 14px;
+}
+
+.ds-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  background: rgba(225, 29, 72, 0.08);
+  color: var(--ds-primary);
+  font-weight: 1000;
+  font-size: 12px;
+}
+
+.ds-lines{
+  display: grid;
+  gap: 6px;
+}
+
+.ds-line{
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ds-line b{
+  color: var(--ds-muted);
+  font-weight: 900;
+  font-size: 12.5px;
+}
+
+.ds-line span{
+  font-weight: 800;
+  font-size: 13.5px;
+  text-align: right;
+  max-width: 70%;
+}
+
+.ds-note{
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ds-muted);
+  line-height: 1.35;
+}
+
+.ds-stickyBar{
+  position: sticky;
+  bottom: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(225, 29, 72, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 40px rgba(30, 27, 30, 0.10);
+  display: grid;
+  gap: 10px;
+}
+
+.ds-stickyTop{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ds-whatsBtn{
+  width: 100%;
+}
+
+.ds-btnWhats{
+  background: linear-gradient(90deg, #16A34A, #22C55E);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(34, 197, 94, 0.18);
+}
+
+.ds-btnWhats:hover{
+  box-shadow: 0 14px 40px rgba(34, 197, 94, 0.22);
 }
